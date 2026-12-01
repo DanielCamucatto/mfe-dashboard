@@ -1,0 +1,34 @@
+{
+  "name": "mfe-dashboard",
+  "private": true,
+  "description": "Micro-frontends with Module Federation 2.0: a React shell and two independently deployable remotes",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n shell,campaigns,analytics -c blue,magenta,green \"npm -w @mfe/shell run dev\" \"npm -w @mfe/campaigns run dev\" \"npm -w @mfe/analytics run dev\"",
+    "build": "npm -w @mfe/campaigns run build && npm -w @mfe/analytics run build && npm -w @mfe/shell run build",
+    "preview": "concurrently -k -n shell,campaigns,analytics \"npm -w @mfe/shell run preview\" \"npm -w @mfe/campaigns run preview\" \"npm -w @mfe/analytics run preview\"",
+    "typecheck": "tsc -p packages/events && tsc -p packages/ui && tsc -p apps/campaigns && tsc -p apps/analytics && tsc -p apps/shell",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "screenshots": "node e2e/screenshot.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@module-federation/enhanced": "^2.9.5",
+    "@module-federation/rsbuild-plugin": "^2.9.5",
+    "@playwright/test": "^1.65.2",
+    "@rsbuild/core": "^2.3.7",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "concurrently": "^10.0.7",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

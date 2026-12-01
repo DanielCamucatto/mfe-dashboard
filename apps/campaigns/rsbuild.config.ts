@@ -1,0 +1,21 @@
+import { pluginModuleFederation } from "@module-federation/rsbuild-plugin";
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
+import { ports, publicUrl, shared, shellOrigins } from "../../config/federation";
+
+// Remote: exposes modules and also runs standalone on its own port.
+export default defineConfig({
+  plugins: [
+    pluginReact(),
+    pluginModuleFederation({
+      name: "campaigns",
+      exposes: { "./App": "./src/App.tsx" },
+      shared,
+      dts: false,
+    }),
+  ],
+  server: { port: ports.campaigns, cors: { origin: shellOrigins() } },
+  output: { assetPrefix: publicUrl("campaigns") },
+  dev: { assetPrefix: publicUrl("campaigns") },
+  html: { title: "campaigns (standalone)" },
+});

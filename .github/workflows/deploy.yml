@@ -1,0 +1,54 @@
+name: Deploy demo (GitHub Pages)
+
+# Each app is built with its own public URL, then published under one Pages site:
+#   /            -> shell
+#   /campaigns/  -> campaigns remote
+#   /analytics/  -> analytics remote
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build with production URLs
+        run: |
+          BASE=$(echo "$BASE" | tr '[:upper:]' '[:lower:]')
+          export SHELL_URL="$BASE/" CAMPAIGNS_URL="$BASE/campaigns/" ANALYTICS_URL="$BASE/analytics/"
+          npm run build
+          mkdir -p site
+          cp -r apps/shell/dist/. site/
+          cp -r apps/campaigns/dist site/campaigns
+          cp -r apps/analytics/dist site/analytics
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
