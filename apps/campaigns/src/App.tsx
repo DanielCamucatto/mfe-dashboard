@@ -37,7 +37,7 @@ export default function CampaignsApp() {
       <style>{`.campaigns-table th, .campaigns-table td { padding: 8px 12px; }`}</style>
       <header>
         <h1 style={{ margin: 0 }}>Campanhas</h1>
-        <p style={{ color: "var(--color-muted)", margin: "4px 0 0" }}>Remote <code>campaigns</code> · porta 4301</p>
+        <p style={{ color: "var(--color-muted)", margin: "4px 0 0" }}>Remote <code>campaigns</code> · build e deploy independentes</p>
       </header>
 
       <Card title="Nova campanha">

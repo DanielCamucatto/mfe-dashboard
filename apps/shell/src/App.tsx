@@ -21,7 +21,7 @@ function Home() {
       <header>
         <h1 style={{ margin: 0 }}>Visão geral</h1>
         <p style={{ color: "var(--color-muted)", margin: "4px 0 0" }}>
-          Shell (host) · porta 4300. O resumo abaixo vem do remote <code>analytics</code>.
+          Shell (host). O resumo abaixo vem do remote <code>analytics</code>.
         </p>
       </header>
       <RemoteBoundary name="analytics" load={loadKpiWidget} />

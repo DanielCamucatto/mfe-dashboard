@@ -8,7 +8,7 @@ export default function AnalyticsApp() {
     <div style={{ display: "grid", gap: 16 }}>
       <header>
         <h1 style={{ margin: 0 }}>Analytics</h1>
-        <p style={{ color: "var(--color-muted)", margin: "4px 0 0" }}>Remote <code>analytics</code> · porta 4302</p>
+        <p style={{ color: "var(--color-muted)", margin: "4px 0 0" }}>Remote <code>analytics</code> · build e deploy independentes</p>
       </header>
       <KpiWidget />
       <Card title="Mensagens por canal">
