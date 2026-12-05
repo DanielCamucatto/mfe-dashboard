@@ -70,6 +70,10 @@ The E2E suite composes the remotes in the shell, checks the event flowing from `
 
 React 19 · TypeScript · Module Federation 2.0 (`@module-federation/enhanced`) · Rsbuild (Rspack, webpack-compatible) · React Router · npm workspaces · Vitest + Testing Library · Playwright · GitHub Actions · GitHub Pages
 
+## Author
+
+Built by [Daniel Camuçatto](https://danielcamucatto.dev.br/?utm_source=github&utm_medium=readme&utm_campaign=mfe-dashboard), who writes about software engineering and security with AI agents at [danielcamucatto.dev.br/artigos](https://danielcamucatto.dev.br/artigos/?utm_source=github&utm_medium=readme&utm_campaign=mfe-dashboard) (pt-BR).
+
 ## License
 
-MIT · Built by [Daniel Camuçatto](https://danielcamucatto.dev.br)
+MIT
